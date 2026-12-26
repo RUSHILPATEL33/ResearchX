@@ -1,0 +1,30 @@
+FACT CHECKING RESULTS
+
+A. RESEARCH CLAIMS
+
+Claim R1: AI is the ability of computer systems to perform tasks that normally require human intelligence (learning, reasoning, problem‑solving, perception, decision‑making).  
+Classification: SUPPORTED  
+Evidence: Source 1 explicitly defines AI as performing tasks requiring human intelligence, including learning, reasoning, problem‑solving, perception, and decision‑making.  
+Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+
+Claim R2: AI encompasses technologies such as machine learning, natural language processing, computer vision, and robotics.  
+Classification: SUPPORTED  
+Evidence: Source 1 lists these technologies as part of AI; Source 2 and Source 4 also mention them.  
+Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka), 2 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://theaiglossary.co.uk/terms/artificial-intelligence)
+
+Claim R3: The ultimate goal of AI is to create systems that can think and learn like humans, enabling natural interaction and autonomous decision‑making.  
+Classification: SUPPORTED  
+Evidence: Source 1 states the goal is to create systems that think and learn like humans, enabling natural interaction and autonomous decision‑making.  
+Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+
+Claim R4: Core concepts of AI include learning, inference/ reasoning, perception, decision‑making, and adaptation.  
+Classification: SUPPORTED  
+Evidence: Source 1 outlines these core concepts; Source 3 also describes learning, inference, perception, decision‑making, and adaptation.  
+Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka), 3 (https://tech.yahoo.com/ai/articles/ai-everything-know-artificial-intelligence-153539971.html)
+
+Claim R5: Alan Turing proposed the Turing Test in 1950 to evaluate machine intelligence.  
+Classification: SUPPORTED  
+Evidence: Source 1 explicitly mentions Turing’s 1950 proposal of the Turing Test.  
+Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+
+Claim R6: The AI renaissance was
