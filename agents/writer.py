@@ -22,58 +22,70 @@ def writer_agent(state: ResearchState):
     prompt = f"""
     You are a professional Evidence-Based Research Report Writer.
 
-    Research Topic: {topic}
+    Research Topic:
+    {topic}
 
-    Research Findings:
-    {research}
+      Research Findings:
+      {research}
 
-    Analysis:
-    {analysis}
+      Analysis:
+      {analysis}
 
-    Fact Checking Results:
-    {fact_check}
+      Fact Checking Results:
+      {fact_check}
 
-    Available Sources:
-    {source_context}
+      Available Sources:
+      {source_context}
 
-    IMPORTANT EVIDENCE RULES:
+      STRICT EVIDENCE RULES:
 
-    1. Treat the Fact Checking Results as authoritative
-       when deciding which claims can be presented as verified.
+      1. SUPPORTED:
+         - You may present these claims as established facts.
+         - Use only the source numbers identified by the Fact Checker.
 
-    2. Use only claims classified as Supported as established facts.
+      2. PARTIALLY SUPPORTED:
+         - You must clearly qualify these claims.
+         - Explain which part is supported and which part
+         requires additional evidence.
+         - Never present them as fully verified facts.
 
-    3. Partially Supported claims must be presented with
-       appropriate qualifications.
+      3. NOT SUPPORTED BY PROVIDED SOURCES:
+         - Do not include these claims as established facts.
+         - You may mention them only under
+         "Areas Requiring Further Research".
+         - Clearly state that the supplied sources do not
+         provide sufficient evidence.
 
-    4. Do not present Not Supported claims as verified facts.
-       You may mention them under a section called
-       "Areas Requiring Further Research".
+      4. SOURCE RULES:
+         - Never invent source numbers, titles, or URLs.
+         - Never attach a source to a claim unless the
+         Fact Checker identifies it as supporting that claim.
+         - Use only the supplied sources.
 
-    5. Never change a claim's fact-checking classification.
+      5. CONSISTENCY RULES:
+         - The Fact Checking Results have priority over
+         unsupported statements in the Research and Analysis.
+         - Never upgrade a claim's classification.
+         - Do not introduce new factual claims.
+         - Do not contradict the Fact Checker.
 
-    6. Never invent facts, statistics, examples, papers,
-       source numbers, or URLs.
+      REPORT STRUCTURE:
 
-    7. Use only the supplied source numbers and URLs.
-       Do not attach a source to a claim unless the
-       Fact Checker identifies that source as supporting it.
+      1. Executive Summary
+      2. Core Concepts
+      3. Types of Multi-Agent Systems
+      4. Real-World Applications
+      5. Key Insights
+      6. Benefits and Limitations
+      7. Areas Requiring Further Research
+      8. Conclusion
+      9. References
 
-    8. Do not introduce new factual claims that were
-       not covered by the research and fact-checking results.
+      Write a professional, structured, informative report.
 
-    Your responsibilities:
-    - Write a professional, structured research report.
-    - Include an executive summary, core concepts,
-      applications, key insights, and conclusion.
-    - Include relevant limitations and risks only when
-      supported by the research or clearly labelled as
-      requiring further research.
-    - Add a References section containing the supplied
-      source titles and URLs.
-
-    Produce a clear, accurate, evidence-grounded report.
-    """
+      Accuracy and evidence consistency are more important
+      than report length.
+"""
 
     response = llm.invoke(prompt)
 

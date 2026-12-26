@@ -38,16 +38,10 @@ workflow.add_conditional_edges(
 )
 
 
-# Researcher launches both agents
+# Sequential execution
 workflow.add_edge("researcher", "analyst")
-workflow.add_edge("researcher", "fact_checker")
-
-
-# Wait for both agents
-workflow.add_edge(
-    ["analyst", "fact_checker"],
-    "supervisor"
-)
+workflow.add_edge("analyst", "fact_checker")
+workflow.add_edge("fact_checker", "supervisor")
 
 
 # Writer returns the report to Supervisor
