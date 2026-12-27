@@ -1,9 +1,13 @@
 # ResearchX 🔍
 ### Evidence-Grounded Multi-Agent AI Research System
 
-ResearchX is an AI-powered research platform that uses a **multi-agent architecture** to investigate topics, analyze findings, verify claims against retrieved sources, and generate structured research reports.
+**ResearchX** is an AI-powered research platform that uses a multi-agent architecture to investigate topics, analyze findings, verify claims against retrieved sources, and generate structured research reports.
 
-Built using **LangGraph, LangChain, Groq, Tavily, FastAPI, and React**, ResearchX aims to make AI-assisted research more structured, transparent, and evidence-driven.
+Built with **LangGraph, LangChain, Groq, Tavily, FastAPI, and React**, ResearchX aims to make AI-assisted research more structured, transparent, and evidence-driven.
+
+🌐 **Live Application:** https://research-x-eta.vercel.app/
+
+⚙️ **Backend API:** https://researchx-api.vercel.app/
 
 ---
 
@@ -23,11 +27,11 @@ Built using **LangGraph, LangChain, Groq, Tavily, FastAPI, and React**, Research
 
 ## 🧠 Multi-Agent Architecture
 
-ResearchX consists of five specialized agents coordinated by a Supervisor Agent.
+ResearchX consists of five specialized agents coordinated by an LLM-powered Supervisor Agent.
 
 | Agent | Responsibility |
 |---|---|
-| Supervisor | Controls workflow execution and decides the next stage. |
+| Supervisor | Coordinates workflow execution and decides the next stage. |
 | Researcher | Collects information from web sources using Tavily. |
 | Analyst | Analyzes research findings and extracts meaningful insights. |
 | Fact Checker | Evaluates claims against retrieved evidence. |
@@ -65,7 +69,7 @@ ResearchX consists of five specialized agents coordinated by a Supervisor Agent.
 
 The Supervisor coordinates the workflow using shared research state.
 
-The Researcher, Analyst, and Fact Checker work sequentially so that each stage can use the output of the previous stage.
+The Researcher, Analyst, and Fact Checker execute sequentially so each stage can use the output of the previous stage.
 
 ---
 
@@ -85,7 +89,7 @@ Claims are referenced using identifiers such as:
 - `R1`, `R2` — Research claims.
 - `A1`, `A2` — Analysis claims.
 
-**Note:** Claim-reference validation checks traceability and formatting; it does not independently guarantee that every statement is factually correct.
+**Important:** Claim-reference validation checks traceability and formatting. It does not independently guarantee that every statement is factually correct.
 
 ---
 
@@ -106,6 +110,9 @@ Claims are referenced using identifiers such as:
 - Vite
 - Tailwind CSS
 
+### Deployment
+- Vercel
+
 ---
 
 ## 📂 Project Structure
@@ -125,23 +132,35 @@ ResearchX/
 │   ├── router.py
 │   └── workflow.py
 │
-├── frontend/
+├── backend/
+│   ├── main.py
+│   └── schemas.py
 │
-├── tests/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vercel.json
 │
 ├── state.py
 ├── config.py
-├── main.py
 ├── requirements.txt
+├── vercel.json
+├── pyproject.toml
 ├── .env.example
 └── README.md
 ```
 
-*The structure above describes the main components; individual filenames and folders may vary in the current implementation.*
-
 ---
 
 ## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- Groq API key
+- Tavily API key
 
 ### 1. Clone the repository
 
@@ -150,16 +169,16 @@ git clone https://github.com/RUSHILPATEL33/ResearchX.git
 cd ResearchX
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a Python virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Windows PowerShell:
 
 ```powershell
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install Python dependencies
@@ -186,13 +205,13 @@ Never commit your `.env` file or expose your API keys.
 
 ### 5. Run the backend
 
-Start the FastAPI application using the Uvicorn command corresponding to your backend entry-point file:
+From the project root:
 
 ```bash
-uvicorn <module_name>:app --reload
+uvicorn backend.main:app --reload
 ```
 
-Backend API:
+Backend:
 
 ```text
 http://127.0.0.1:8000
@@ -204,12 +223,23 @@ Interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### 6. Run the frontend
+### 6. Configure and run the frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
+```
+
+Create a `.env.local` file inside the `frontend` directory:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Install dependencies and start the development server:
+
+```bash
 npm install
 npm run dev
 ```
@@ -217,7 +247,7 @@ npm run dev
 Open the local frontend URL displayed by Vite, usually:
 
 ```text
-http://127.0.0.1:5173
+http://localhost:5173
 ```
 
 ---
@@ -235,7 +265,7 @@ http://127.0.0.1:5173
 
 ```json
 {
-  "topic": "Artificial Intelligence"
+  "topic": "How is Generative AI transforming software development?"
 }
 ```
 
@@ -243,14 +273,18 @@ http://127.0.0.1:5173
 
 ## 🖥️ Application Interface
 
-ResearchX provides a research workspace where users can:
+ResearchX provides an interactive research workspace where users can:
 
 - Start new investigations.
 - View previous research sessions.
-- Explore the final research report.
+- Explore generated research reports.
 - Switch between research findings, analysis, and fact-checking results.
 - Access preserved source references.
 - Copy or download completed reports.
+
+### Screenshots
+
+*Coming soon — screenshots of the deployed ResearchX application will be added here.*
 
 ---
 
