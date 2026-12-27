@@ -1,30 +1,142 @@
-FACT CHECKING RESULTS
+**FACT CHECKING RESULTS**
 
-A. RESEARCH CLAIMS
+---
 
-Claim R1: AI is the ability of computer systems to perform tasks that normally require human intelligence (learning, reasoning, problem‑solving, perception, decision‑making).  
-Classification: SUPPORTED  
-Evidence: Source 1 explicitly defines AI as performing tasks requiring human intelligence, including learning, reasoning, problem‑solving, perception, and decision‑making.  
-Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+### A. RESEARCH CLAIMS
 
-Claim R2: AI encompasses technologies such as machine learning, natural language processing, computer vision, and robotics.  
-Classification: SUPPORTED  
-Evidence: Source 1 lists these technologies as part of AI; Source 2 and Source 4 also mention them.  
-Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka), 2 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://theaiglossary.co.uk/terms/artificial-intelligence)
+**Claim R1:** AI is the field of building computer systems that perform tasks normally requiring human intelligence.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1, Source 2, Source 5 all define AI as building systems that perform tasks requiring human intelligence.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 2 (https://theaiglossary.co.uk/terms/artificial-intelligence), 5 (https://paragraph.com/@0xfa915fdce8d12a27e76afe391ab11ee2cca23cf4/what-is-ai)
 
-Claim R3: The ultimate goal of AI is to create systems that can think and learn like humans, enabling natural interaction and autonomous decision‑making.  
-Classification: SUPPORTED  
-Evidence: Source 1 states the goal is to create systems that think and learn like humans, enabling natural interaction and autonomous decision‑making.  
-Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+---
 
-Claim R4: Core concepts of AI include learning, inference/ reasoning, perception, decision‑making, and adaptation.  
-Classification: SUPPORTED  
-Evidence: Source 1 outlines these core concepts; Source 3 also describes learning, inference, perception, decision‑making, and adaptation.  
-Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka), 3 (https://tech.yahoo.com/ai/articles/ai-everything-know-artificial-intelligence-153539971.html)
+**Claim R2:** AI involves creating algorithms and models that can learn from data rather than relying solely on fixed rules.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 2 states most AI today learns from data rather than fixed rules; Source 1 mentions learning from data; Source 5 includes learning.  
+**Sources:** 2 (https://theaiglossary.co.uk/terms/artificial-intelligence), 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 5 (https://paragraph.com/@0xfa915fdce8d12a27e76afe391ab11ee2cca23cf4/what-is-ai)
 
-Claim R5: Alan Turing proposed the Turing Test in 1950 to evaluate machine intelligence.  
-Classification: SUPPORTED  
-Evidence: Source 1 explicitly mentions Turing’s 1950 proposal of the Turing Test.  
-Sources: 1 (https://inviai.com/ja/ai-toha-nanidesuka)
+---
 
-Claim R6: The AI renaissance was
+**Claim R3:** Machine Learning (ML) is an algorithmic approach that improves performance by learning from data.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 lists ML as a core technology; Source 2 describes ML as learning from data.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 2 (https://theaiglossary.co.uk/terms/artificial-intelligence)
+
+---
+
+**Claim R4:** Deep Learning is a subset of ML that uses multi‑layer neural networks to model complex patterns.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 4 describes deep learning as using multi‑layer neural networks; Source 1 mentions deep learning under core technologies.  
+**Sources:** 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know), 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R5:** Natural Language Processing (NLP) enables machines to understand and generate human language.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 lists NLP as a core technology; Source 4 mentions NLP under deep learning.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know)
+
+---
+
+**Claim R6:** Computer Vision enables machines to interpret visual information.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 lists computer vision as a core technology; Source 4 references vision tasks.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know)
+
+---
+
+**Claim R7:** Reinforcement Learning (RL) learns through trial‑and‑error with feedback signals.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 4 explicitly describes RL as learning through trial and error with feedback.  
+**Sources:** 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know)
+
+---
+
+**Claim R8:** AI has real‑world applications in healthcare, including diagnostic imaging and personalized treatment plans.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 mentions AI’s potential in healthcare but does not specify diagnostic imaging or personalized treatment plans.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R9:** AI has real‑world applications in finance, such as fraud detection and algorithmic trading.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 notes AI’s impact in finance but does not detail fraud detection or algorithmic trading.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R10:** AI has real‑world applications in transportation, including autonomous vehicles.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 mentions transportation but does not specify autonomous vehicles; Source 4 references autonomous driving.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know)
+
+---
+
+**Claim R11:** AI has real‑world applications in education, such as adaptive learning platforms.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 mentions education but does not specify adaptive learning platforms.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R12:** AI has real‑world applications in customer service, including chatbots.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 mentions customer service but does not specify chatbots; Source 2 references chatbots.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 2 (https://theaiglossary.co.uk/terms/artificial-intelligence)
+
+---
+
+**Claim R13:** Neural Networks are foundational for deep learning.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 lists neural networks as a key technology; Source 4 discusses deep learning with neural networks.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life), 4 (https://www.techradar.com/news/what-is-ai-everything-you-need-to-know)
+
+---
+
+**Claim R14:** Decision Trees and Rule‑Based Systems are early AI approaches still used for simple tasks.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 3 mentions rule‑based systems; no mention of decision trees.  
+**Sources:** 3 (https://mentalbound.com/glossary/ai)
+
+---
+
+**Claim R15:** AI has evolved from rule‑based systems to data‑driven learning models.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 3 discusses rule‑based systems and learning from data; Source 1 mentions evolution of AI goals.  
+**Sources:** 3 (https://mentalbound.com/glossary/ai), 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R16:** The definition of “intelligent” tasks expands as technology improves.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 3 states the definition of intelligent tasks shifts as technology improves.  
+**Sources:** 3 (https://mentalbound.com/glossary/ai)
+
+---
+
+**Claim R17:** AI encompasses a wide range of technologies and approaches, including robotics.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 lists robotics among AI technologies.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R18:** AI can analyze large amounts of data, learn from it, and apply knowledge to solve complex problems.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1 describes AI’s ability to analyze large data, learn, and solve problems.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R19:** AI can provide personalized recommendations.  
+**Classification:** PARTIALLY SUPPORTED  
+**Evidence:** Source 1 mentions personalized recommendations but does not detail the mechanism.  
+**Sources:** 1 (https://mmcalumni.ca/blog/understanding-artificial-intelligence-unraveling-the-enigma-that-transforms-industries-and-enhances-human-life)
+
+---
+
+**Claim R20:** AI is a multidisciplinary field focused on creating systems that can learn, reason, and make decisions akin to humans.  
+**Classification:** SUPPORTED  
+**Evidence:** Source 1, Source 2, Source 5 all describe AI as learning, reasoning, and decision-making akin
