@@ -1,10 +1,12 @@
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from backend.main import _frontend_origins, app
+from backend.main import _find_project_root, _frontend_origins, app
 
 
 class ResearchApiTests(unittest.TestCase):
@@ -142,6 +144,25 @@ class ResearchApiTests(unittest.TestCase):
 
             self.assertIn("https://researchx.example", origins)
             self.assertIn("https://preview.example", origins)
+
+    def test_project_root_is_discovered_from_local_entrypoint(self) -> None:
+        expected_root = Path(__file__).resolve().parents[1]
+
+        self.assertEqual(_find_project_root(), expected_root)
+
+    def test_project_root_is_discovered_from_flattened_vercel_entrypoint(self) -> None:
+        with TemporaryDirectory() as temporary_directory:
+            deployment_root = Path(temporary_directory)
+            graph_directory = deployment_root / "graph"
+            graph_directory.mkdir()
+            (graph_directory / "workflow.py").touch()
+
+            project_root = _find_project_root(
+                deployment_root / "main.py",
+                deployment_root,
+            )
+
+            self.assertEqual(project_root, deployment_root.resolve())
 
 
 if __name__ == "__main__":

@@ -10,9 +10,34 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-# Vercel loads this file from the backend directory, while the workflow and
-# its dependencies are rooted at the repository root.
-PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+def _find_project_root(
+    entrypoint_path: Path | None = None,
+    working_directory: Path | None = None,
+) -> Path:
+    entrypoint_directory = (entrypoint_path or Path(__file__)).resolve().parent
+    working_directory = (working_directory or Path.cwd()).resolve()
+    candidates = [
+        entrypoint_directory,
+        *entrypoint_directory.parents,
+        working_directory,
+        *working_directory.parents,
+    ]
+    searched: set[Path] = set()
+
+    for candidate in candidates:
+        if candidate in searched:
+            continue
+        searched.add(candidate)
+        if (candidate / "graph" / "workflow.py").is_file():
+            return candidate
+
+    raise ModuleNotFoundError(
+        "Could not locate graph/workflow.py from the Vercel entrypoint or "
+        "working directory. Ensure graph/ is included in the deployment bundle."
+    )
+
+
+PROJECT_ROOT = str(_find_project_root())
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
