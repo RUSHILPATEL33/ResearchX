@@ -64,21 +64,31 @@ class ResearchApiTests(unittest.TestCase):
         class RateLimitError(Exception):
             pass
 
+        secret = "provider-token=do-not-return"
+
         def fail_research(topic: str) -> None:
             try:
-                raise RateLimitError("provider-token=do-not-return")
+                raise RateLimitError(secret)
             except RateLimitError as error:
                 raise RuntimeError("research failed") from error
 
-        with patch("backend.main.run_research", side_effect=fail_research):
+        with (
+            patch("backend.main.run_research", side_effect=fail_research),
+            self.assertLogs("backend.main", level="ERROR") as captured,
+        ):
             response = self.client.post(
                 "/research",
                 json={"topic": "Rate limit test"},
             )
 
         self.assertEqual(response.status_code, 429)
+        self.assertEqual(
+            response.json()["detail"],
+            "The AI provider is rate-limiting requests. Please try again later.",
+        )
         self.assertNotIn("provider-token", response.text)
-        self.assertNotIn("do-not-return", response.text)
+        logged_output = "\n".join(captured.output)
+        self.assertNotIn(secret, logged_output)
 
     def test_search_provider_failure_is_sanitized(self) -> None:
         tavily_error = type(
@@ -86,26 +96,45 @@ class ResearchApiTests(unittest.TestCase):
             (Exception,),
             {"__module__": "langchain_tavily.errors"},
         )
+        secret = "provider-token=do-not-log"
 
         def fail_research(topic: str) -> None:
-            raise RuntimeError("search failed") from tavily_error(
-                "provider-token=do-not-return"
-            )
+            try:
+                raise tavily_error(secret)
+            except Exception as error:
+                raise RuntimeError(f"search failed: {secret}") from error
 
-        with patch("backend.main.run_research", side_effect=fail_research):
+        with (
+            patch("backend.main.run_research", side_effect=fail_research),
+            self.assertLogs("backend.main", level="ERROR") as captured,
+        ):
             response = self.client.post(
                 "/research",
                 json={"topic": "Search failure test"},
             )
 
         self.assertEqual(response.status_code, 502)
-        self.assertNotIn("provider-token", response.text)
-        self.assertNotIn("do-not-return", response.text)
+        self.assertEqual(
+            response.json()["detail"],
+            "The web search provider could not complete the research request.",
+        )
+        logged_output = "\n".join(captured.output)
+        self.assertIn("Traceback (most recent call last)", logged_output)
+        self.assertIn("RuntimeError", logged_output)
+        self.assertIn("TavilyError", logged_output)
+        self.assertIn("fail_research", logged_output)
+        self.assertIn("[message redacted]", logged_output)
+        self.assertNotIn(secret, logged_output)
+        self.assertNotIn("Search failure test", logged_output)
+        self.assertNotIn(secret, response.text)
 
     def test_unexpected_error_does_not_expose_exception_details(self) -> None:
-        with patch(
-            "backend.main.run_research",
-            side_effect=RuntimeError("GROQ_API_KEY=do-not-return"),
+        secret = "GROQ_API_KEY=do-not-return"
+        error = RuntimeError(secret)
+
+        with (
+            patch("backend.main.run_research", side_effect=error),
+            self.assertLogs("backend.main", level="ERROR") as captured,
         ):
             response = self.client.post(
                 "/research",
@@ -113,8 +142,13 @@ class ResearchApiTests(unittest.TestCase):
             )
 
         self.assertEqual(response.status_code, 500)
+        self.assertEqual(
+            response.json()["detail"],
+            "Research could not be completed due to an unexpected server error.",
+        )
         self.assertNotIn("GROQ_API_KEY", response.text)
         self.assertNotIn("do-not-return", response.text)
+        self.assertNotIn(secret, "\n".join(captured.output))
 
     def test_frontend_development_origin_is_allowed(self) -> None:
         response = self.client.options(

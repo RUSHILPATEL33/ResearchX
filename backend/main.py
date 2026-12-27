@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 from threading import Lock
+from types import TracebackType
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -103,6 +104,35 @@ def _exception_chain(error: Exception) -> list[Exception]:
     return chain
 
 
+class _RedactedException(Exception):
+    def __init__(self, exception_type: type[BaseException]) -> None:
+        super().__init__(f"{exception_type.__name__}: [message redacted]")
+
+
+def _redacted_exception_info(
+    error: Exception,
+) -> tuple[type[BaseException], BaseException, TracebackType | None]:
+    chain = _exception_chain(error)
+    redacted_chain = [
+        _RedactedException(type(item))
+        for item in chain
+    ]
+
+    for index, (original, redacted) in enumerate(zip(chain, redacted_chain)):
+        redacted.__traceback__ = original.__traceback__
+        if index + 1 == len(chain):
+            continue
+
+        if original.__cause__ is not None:
+            redacted.__cause__ = redacted_chain[index + 1]
+            redacted.__suppress_context__ = True
+        elif original.__context__ is not None:
+            redacted.__context__ = redacted_chain[index + 1]
+
+    safe_error = redacted_chain[0]
+    return type(safe_error), safe_error, safe_error.__traceback__
+
+
 def _safe_error_response(error: Exception) -> tuple[int, str]:
     chain = _exception_chain(error)
 
@@ -147,5 +177,8 @@ def research(request: ResearchRequest) -> ResearchResponse:
         )
     except Exception as error:
         status_code, detail = _safe_error_response(error)
-        logger.error("Research request failed (%s)", type(error).__name__)
+        logger.exception(
+            "Research request failed",
+            exc_info=_redacted_exception_info(error),
+        )
         raise HTTPException(status_code=status_code, detail=detail) from None
