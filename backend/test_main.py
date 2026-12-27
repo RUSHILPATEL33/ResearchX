@@ -1,9 +1,10 @@
+import os
 import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from backend.main import app
+from backend.main import _frontend_origins, app
 
 
 class ResearchApiTests(unittest.TestCase):
@@ -127,6 +128,20 @@ class ResearchApiTests(unittest.TestCase):
             response.headers["access-control-allow-origin"],
             "http://localhost:5173",
         )
+
+    def test_frontend_production_origins_are_read_from_environment(self) -> None:
+        with patch.dict(
+            os.environ,
+            {
+                "FRONTEND_ORIGIN": (
+                    "https://researchx.example/, https://preview.example"
+                )
+            },
+        ):
+            origins = _frontend_origins()
+
+            self.assertIn("https://researchx.example", origins)
+            self.assertIn("https://preview.example", origins)
 
 
 if __name__ == "__main__":

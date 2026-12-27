@@ -1,4 +1,7 @@
 import logging
+import os
+import sys
+from pathlib import Path
 from threading import Lock
 from typing import Any
 
@@ -6,6 +9,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+# Vercel loads this file from the backend directory, while the workflow and
+# its dependencies are rooted at the repository root.
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from graph.workflow import run_research
 from backend.schemas import ResearchRequest, ResearchResponse
@@ -16,12 +25,24 @@ _research_lock = Lock()
 
 app = FastAPI(title="ResearchX API")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
+
+def _frontend_origins() -> list[str]:
+    origins = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-    ],
+    ]
+    configured_origins = os.getenv("FRONTEND_ORIGIN", "")
+    origins.extend(
+        origin.strip().rstrip("/")
+        for origin in configured_origins.split(",")
+        if origin.strip()
+    )
+    return origins
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_frontend_origins(),
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
