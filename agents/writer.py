@@ -16,10 +16,6 @@ def writer_agent(state: ResearchState):
     if not fact_check:
         raise ValueError("Fact-checking results are empty.")
 
-    # DEBUG: Save actual Fact Checker output
-    with open("fact_check_debug.txt", "w", encoding="utf-8") as file:
-        file.write(fact_check)
-
     # Filter claims using Python
     filtered = filter_verified_claims(fact_check)
 
@@ -74,27 +70,29 @@ def writer_agent(state: ResearchState):
        Mention them only in Section 7.
 
     5. Do not introduce outside knowledge or new factual claims.
+
     6. CLAIM ID CITATION REQUIREMENTS:
 
-   - Every factual sentence MUST include one or more claim IDs.
-   - Place claim IDs immediately at the end of each sentence.
-   - Use this exact format: [R1] or [R1, R2].
-   - Executive Summary is NOT exempt.
-   - Conclusion is NOT exempt.
-   - Tables must include claim IDs in their evidence column.
-   - Never write an uncited factual sentence.
-   - Do not invent claim IDs.
-   - Use only IDs present in VERIFIED CLAIMS.
+       - Every factual sentence MUST include one or more claim IDs.
+       - Place claim IDs immediately at the end of each sentence.
+       - Use this exact format: [R1] or [R1, R2].
+       - Executive Summary is NOT exempt.
+       - Conclusion is NOT exempt.
+       - Tables must include claim IDs in their evidence column.
+       - Never write an uncited factual sentence.
+       - Do not invent claim IDs.
+       - Use only IDs present in VERIFIED CLAIMS.
 
-   CORRECT EXAMPLE:
-   Multi-agent systems consist of autonomous agents
-   operating in a shared environment. [R1]
+    CORRECT EXAMPLE:
+    Multi-agent systems consist of autonomous agents
+    operating in a shared environment. [R1]
 
-   INCORRECT EXAMPLE:
-   Multi-agent systems consist of autonomous agents
-   operating in a shared environment.
-   7. Do not invent evidence, source numbers, or URLs.
-   8. Do not present partially supported claims as fully verified.
+    INCORRECT EXAMPLE:
+    Multi-agent systems consist of autonomous agents
+    operating in a shared environment.
+
+    7. Do not invent evidence, source numbers, or URLs.
+    8. Do not present partially supported claims as fully verified.
 
     REPORT STRUCTURE:
 
@@ -113,6 +111,7 @@ def writer_agent(state: ResearchState):
     References must contain only the original supplied sources.
 
     Produce a professional, concise and informative report.
+
     FINAL CHECK BEFORE RESPONDING:
 
     Review every sentence in Sections 1 through 8.
@@ -133,10 +132,6 @@ def writer_agent(state: ResearchState):
         raise RuntimeError(
             f"Writer failed during report generation: {error}"
         ) from error
-
-    # DEBUG: Save generated report for inspection
-    with open("report_debug.txt", "w", encoding="utf-8") as file:
-        file.write(response.content)
 
     # Validate generated report
     validation = validate_report(
