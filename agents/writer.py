@@ -154,9 +154,9 @@ def writer_agent(state: ResearchState):
     print("=======================================\n")
 
     if not validation["valid"]:
-        raise ValueError(
-            "Report validation failed. "
-            "Review the violations before accepting the report."
+         ValueError(
+            "Report validation failed: "
+            + " | ".join(validation["violations"][:10])
         )
 
     return {
